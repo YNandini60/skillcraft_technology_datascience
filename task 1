@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Population Distribution</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f4f4f9;
+      padding: 20px;
+    }
+    canvas {
+      max-width: 600px;
+      margin: 30px auto;
+    }
+  </style>
+</head>
+<body>
+  <h2>India's Population Distribution by Age (2022)</h2>
+  <canvas id="populationChart"></canvas>
+
+  <script>
+    const ctx = document.getElementById('populationChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['0-20 Years', '21-44 Years', '45+ Years'],
+        datasets: [{
+          label: 'Population (in Millions)',
+          data: [512, 807, 98],
+          backgroundColor: ['#f1c40f', '#3498db', '#e84393']
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (context) => context.raw + " Million"
+            }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            title: { display: true, text: 'Population (Millions)' }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
