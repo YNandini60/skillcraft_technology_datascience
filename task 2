@@ -1,0 +1,28 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+# Load Titanic dataset (from Kaggle or seaborn)
+df = sns.load_dataset("titanic")
+df.head()
+df.isnull().sum()
+df['age'].fillna(df['age'].median(), inplace=True)
+df['embarked'].fillna(df['embarked'].mode()[0], inplace=True)
+df.drop(columns=['deck'], inplace=True)  # too many missing
+sns.countplot(x='survived', data=df)
+plt.title("Survival Count")
+plt.show()
+sns.countplot(x='sex', hue='survived', data=df)
+plt.title("Survival by Gender")
+plt.show()
+sns.histplot(df['age'], bins=30, kde=True)
+plt.title("Age Distribution")
+plt.show()
+sns.countplot(x='class', hue='survived', data=df)
+plt.title("Survival by Passenger Class")
+plt.show()
+plt.figure(figsize=(8,5))
+# Select only numeric columns for correlation calculation
+numeric_df = df.select_dtypes(include=['number'])
+sns.heatmap(numeric_df.corr(), annot=True, cmap="coolwarm")
+plt.title("Correlation Heatmap")
+plt.show()
